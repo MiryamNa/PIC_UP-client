@@ -265,13 +265,14 @@
   justify-content: center;
   align-items: center;
   padding: 24px;
+  background: linear-gradient(135deg, #fff5f9 0%, #fce4ec 50%, #fef9ec 100%);
 }
 
 .loading-card {
   background: white;
   border-radius: 20px;
   padding: 32px 28px;
-  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
   text-align: center;
   max-width: 420px;
   width: 100%;
@@ -285,26 +286,117 @@
 
 .loading-card h2 {
   font-size: 1.2rem;
-  color: #111827;
+  color: #a04060;
 }
 
 .loading-card h3 {
   font-size: 1rem;
-  color: #6b7280;
+  color: #b06070;
   font-weight: 500;
 }
 
 .loading-card p {
   margin-top: 8px;
-  color: #7c3aed;
+  color: #f09ab8;
   font-weight: 600;
+}
+
+.cancel-btn {
+  margin-top: 20px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1.5px solid #f0c0d0;
+  background: #fff;
+  color: #a04060;
+  padding: 8px 24px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancel-btn:hover:not(:disabled) {
+  border-color: #b91c1c;
+  color: #b91c1c;
+  background: #fff0f3;
+}
+
+.cancel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Cancel overlay & dialog */
+.cancel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.cancel-dialog {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 32px;
+  text-align: center;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  border: 2px solid #f8a0c0;
+}
+
+.cancel-dialog p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #a04060;
+  margin: 0 0 24px;
+}
+
+.cancel-dialog-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.cancel-dialog-btn {
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s;
+}
+
+.cancel-dialog-btn--yes {
+  background: #b91c1c;
+  color: #fff;
+}
+
+.cancel-dialog-btn--yes:hover {
+  background: #991b1b;
+}
+
+.cancel-dialog-btn--no {
+  background: #fce4ec;
+  color: #a04060;
+}
+
+.cancel-dialog-btn--no:hover {
+  background: #f8bbd0;
 }
 
 .loading-spinner {
   width: 48px;
   height: 48px;
-  border: 4px solid #e9d5ff;
-  border-top: 4px solid #7c3aed;
+  border: 4px solid #fce4ec;
+  border-top: 4px solid #f09ab8;
   border-radius: 50%;
   margin: 0 auto 16px;
   animation: spin 1s linear infinite;

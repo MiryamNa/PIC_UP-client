@@ -1,10 +1,10 @@
 .app-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #f8a0c0 0%, #f0b4c8 50%, #f0d68a 100%);
   color: white;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 12px rgba(248, 160, 192, 0.25);
 }
 
 .header-inner {
@@ -22,10 +22,10 @@
   user-select: none;
 }
 
-.header-logo {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+.header-logo-img {
+  height: 72px;
+  width: auto;
+  display: block;
 }
 
 .header-nav {
@@ -53,7 +53,7 @@
 
 .header-nav-btn.active {
   background: white;
-  color: #6d28d9;
+  color: #f8a0c0;
   border-color: white;
 }
 

@@ -1,0 +1,97 @@
+.profile-page {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f0eb 0%, #ebe4dc 100%);
+}
+
+.profile-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.profile-title {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #3d3226;
+  margin-bottom: 2rem;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.profile-field label {
+  font-size: 0.9rem;
+  color: #5c4f3f;
+  font-weight: 500;
+}
+
+.profile-field input {
+  padding: 0.7rem 1rem;
+  border: 1.5px solid #d9cfc2;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  background: #fdfbf8;
+}
+
+.profile-field input:focus {
+  outline: none;
+  border-color: #8b6f4e;
+  background: #fff;
+}
+
+.profile-msg {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.profile-msg--error {
+  background: #fde8e8;
+  color: #a71d2a;
+}
+
+.profile-msg--success {
+  background: #e6f4ea;
+  color: #1e6e3c;
+}
+
+.profile-submit {
+  margin-top: 0.5rem;
+  padding: 0.8rem;
+  background: #6b5b4a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.profile-submit:hover:not(:disabled) {
+  background: #5a4b3c;
+}
+
+.profile-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

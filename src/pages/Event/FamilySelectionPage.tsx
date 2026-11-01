@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useEventContext } from "../../contexts/EventContext"
 import { useLoading } from "../../contexts/LoadingContext"
-import { createEvent } from "../../services/eventService"
+import { createEvent, cancelEvent } from "../../services/eventService"
 import type { EventCreationDTO } from "../../dto/EventCreation"
 import "./FamilySelectionPage.css"
 
@@ -214,6 +214,41 @@ export default function FamilySelectionPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [resultPath, setResultPath] = useState("")
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false)
+  const [cancelling, setCancelling] = useState(false)
+  const [currentEventId, setCurrentEventId] = useState<string | null>(null)
+  const submitAbortRef = useRef<AbortController | null>(null)
+
+  const handleCancel = () => {
+    setShowCancelConfirm(true)
+  }
+
+  const confirmCancel = async () => {
+    setShowCancelConfirm(false)
+    setCancelling(true)
+
+    // בטל את בקשת ה-get_faces
+    abortRef.current?.abort()
+
+    // בטל את בקשת ה-createEvent
+    submitAbortRef.current?.abort()
+
+    // אם כבר נוצר אירוע בשרת, שלח בקשת ביטול
+    if (currentEventId) {
+      try {
+        await cancelEvent(currentEventId)
+      } catch {
+        // התעלם משגיאות — השרת אולי עוד לא יצר את האירוע
+      }
+    }
+
+    setCancelling(false)
+    navigate("/events")
+  }
+
+  const dismissCancel = () => {
+    setShowCancelConfirm(false)
+  }
 
   const handleSubmit = async () => {
     if (!selection.groom) {
@@ -238,6 +273,9 @@ export default function FamilySelectionPage() {
       setSubmitting(true)
       setBlocked(true)
 
+      const ctrl = new AbortController()
+      submitAbortRef.current = ctrl
+
       const fullEvent: EventCreationDTO = {
         ...event,
         groom_image: selection.groom,
@@ -247,14 +285,17 @@ export default function FamilySelectionPage() {
           ...selection.brideFamily,
         ],
       }
-      const created = await createEvent(fullEvent)
+      const created = await createEvent(fullEvent, ctrl.signal)
+      setCurrentEventId(created._id)
       setResultPath(created.pathToFolder)
       setSubmitted(true)
-    } catch {
+    } catch (err: unknown) {
+      if (err instanceof DOMException && err.name === "AbortError") return
       alert("שגיאה ביצירת האירוע. נסה שוב.")
     } finally {
       setSubmitting(false)
       setBlocked(false)
+      submitAbortRef.current = null
     }
   }
 
@@ -267,7 +308,26 @@ export default function FamilySelectionPage() {
           <div className="loading-spinner" />
           <h2>המערכת יוצרת עבורך את האלבום</h2>
           <h3>אנא המתן</h3>
+          <button className="cancel-btn" onClick={handleCancel} disabled={cancelling}>
+            {cancelling ? "מבטל..." : "ביטול"}
+          </button>
         </div>
+
+        {showCancelConfirm && (
+          <div className="cancel-overlay">
+            <div className="cancel-dialog">
+              <p>האם אתה בטוח שברצונך לבטל?</p>
+              <div className="cancel-dialog-actions">
+                <button className="cancel-dialog-btn cancel-dialog-btn--yes" onClick={confirmCancel}>
+                  כן, בטל
+                </button>
+                <button className="cancel-dialog-btn cancel-dialog-btn--no" onClick={dismissCancel}>
+                  לא, חזור
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     )
   }
@@ -304,7 +364,26 @@ export default function FamilySelectionPage() {
           <h2>המערכת עובדת על זיהוי תמונות הקרובים</h2>
           <h3>פעולה זו עשויה להימשך מספר דקות</h3>
           <p>נא להמתין — בבקשה לא לסגור חלונית זו</p>
+          <button className="cancel-btn" onClick={handleCancel}>
+            ביטול
+          </button>
         </div>
+
+        {showCancelConfirm && (
+          <div className="cancel-overlay">
+            <div className="cancel-dialog">
+              <p>האם אתה בטוח שברצונך לבטל?</p>
+              <div className="cancel-dialog-actions">
+                <button className="cancel-dialog-btn cancel-dialog-btn--yes" onClick={confirmCancel}>
+                  כן, בטל
+                </button>
+                <button className="cancel-dialog-btn cancel-dialog-btn--no" onClick={dismissCancel}>
+                  לא, חזור
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     )
   }

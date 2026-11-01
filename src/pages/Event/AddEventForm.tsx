@@ -40,6 +40,7 @@ export default function AddEventForm({
   const [quantityPictureChoose, setQuantityPictureChoose] = useState<number | "">("")
   const [pathToFolder, setPathToFolder] = useState("")
   const [error, setError] = useState("")
+  const [dialogMessage, setDialogMessage] = useState("")
   const [status, setStatus] = useState("");
   const [folderSelected, setFolderSelected] = useState(false);
   const [countingImages, setCountingImages] = useState(false);
@@ -104,11 +105,21 @@ export default function AddEventForm({
 
   const handleCategoryChange = (category: string, newValue: number) => {
     setCategoryCounts((prev) => {
+      if (newValue < 0) return prev;
+
       const updated = { ...prev, [category]: newValue };
       const newTotal = Object.values(updated).reduce((sum, v) => sum + v, 0);
-      if (totalPictures && newTotal > totalPictures) return prev; // don't exceed total
-      if (newTotal < 0) return prev;
-      setQuantityPictureChoose(newTotal);
+
+      // בדיקה ראשית: לא חורג מכמות התמונות בתיקייה
+      if (totalPictures && newTotal > totalPictures) return prev;
+
+      // בדיקת תקרת quantityPictureChoose
+      if (quantityPictureChoose !== "" && newTotal > quantityPictureChoose) {
+        setDialogMessage("תחילה עליך להוריד את הכמות בקטגוריה אחרת");
+        return prev;
+      }
+
+      setError("");
       prevQuantityRef.current = newTotal;
       return updated;
     });
@@ -145,6 +156,7 @@ export default function AddEventForm({
   }
 
   return (
+  <>
    <form onSubmit={handleSubmit} className="event-form-panel">
   <h2>הוסף אלבום חדש</h2>
   <div className="event-form">
@@ -196,13 +208,9 @@ export default function AddEventForm({
         max={totalPictures || 0}
         onChange={(e) => {
           const val = e.target.value === "" ? "" : Number(e.target.value);
-          if (val !== "" && totalPictures && val > totalPictures) {
-            setQuantityPictureChoose(totalPictures);
-          } else if (val !== "" && val < 1) {
-            setQuantityPictureChoose(1);
-          } else {
-            setQuantityPictureChoose(val);
-          }
+          if (val !== "" && totalPictures && val > totalPictures) return;
+          if (val !== "" && val < 1) return;
+          setQuantityPictureChoose(val);
         }}
       />
     </label>
@@ -253,5 +261,17 @@ export default function AddEventForm({
     {error && <p className="event-form-error">{error}</p>}
   </div>
 </form>
+
+{dialogMessage && (
+  <div className="dialog-overlay" onClick={() => setDialogMessage("")}>
+    <div className="dialog-box" onClick={(e) => e.stopPropagation()}>
+      <p>{dialogMessage}</p>
+      <button className="dialog-close-btn" onClick={() => setDialogMessage("")}>
+        הבנתי
+      </button>
+    </div>
+  </div>
+)}
+  </>
   )
 }

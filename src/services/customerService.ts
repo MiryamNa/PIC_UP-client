@@ -32,3 +32,15 @@ export const deleteCustomer = async (
 
   return response.data;
 };
+
+export const updateCustomer = async (
+  id: string,
+  customer: Customer
+) => {
+  const response = await api.put<Customer>(
+    `/customer/${id}`,
+    customer
+  );
+
+  return response.data;
+};

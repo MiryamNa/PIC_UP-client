@@ -1,6 +1,7 @@
 import { useAuth } from "../../contexts/AuthContext"
 import { useNavigate, useLocation } from "react-router-dom"
 import { useLoading } from "../../contexts/LoadingContext"
+import logo from "../../assets/logo2.png"
 import "./header.css"
 
 export default function Header() {
@@ -20,7 +21,7 @@ export default function Header() {
     <header className="app-header">
       <div className="header-inner">
         <div className="header-brand" onClick={() => navigate("/")}>
-          <span className="header-logo">PicUp</span>
+          <img src={logo} alt="PicUp" className="header-logo-img" />
         </div>
 
         <nav className="header-nav">
@@ -63,6 +64,13 @@ export default function Header() {
                 disabled={isBlocked}
               >
                 האירועים שלי
+              </button>
+              <button
+                className={`header-nav-btn ${isActive("/profile") ? "active" : ""}`}
+                onClick={() => navigate("/profile")}
+                disabled={isBlocked}
+              >
+                הפרופיל שלי
               </button>
               <button className="header-nav-btn" onClick={handleLogout} disabled={isBlocked}>
                 התנתק

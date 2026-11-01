@@ -13,8 +13,8 @@ export const getEventById = async (id: string): Promise<Event> => {
   return response.data;
 };
 
-export const createEvent = async (event: EventCreationDTO): Promise<Event> => {
-  const response = await api.post("/event/", event);
+export const createEvent = async (event: EventCreationDTO, signal?: AbortSignal): Promise<Event> => {
+  const response = await api.post("/event/", event, { signal });
   return response.data;
 };
 
@@ -34,5 +34,9 @@ export const countImages = async (folderPath: string): Promise<number> => {
 export const getEventImages = async (folderPath: string): Promise<string[]> => {
   const response = await api.post<string[]>("/event/get-images", { path: folderPath });
   return response.data;
+};
+
+export const cancelEvent = async (eventId: string): Promise<void> => {
+  await api.post(`/event/${eventId}/cancel`);
 };
 

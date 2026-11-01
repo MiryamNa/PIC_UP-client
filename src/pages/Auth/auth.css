@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #fadee8 0%, #fadee8 50%, #fadee8 100%);
   padding: 20px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
@@ -12,7 +12,7 @@
 }
 
 .auth-page h1 {
-  color: white;
+  color: rgb(0, 0, 0);
   margin-bottom: 30px;
   font-size: 32px;
   text-align: center;
@@ -35,12 +35,12 @@
   flex-direction: column;
   gap: 8px;
   font-weight: 500;
-  color: #333;
+  color: #5c3d4e;
 }
 
 .auth-page input {
   padding: 12px 15px;
-  border: 1px solid #ddd;
+  border: 1px solid #f5dde8;
   border-radius: 6px;
   font-size: 14px;
   transition: border-color 0.3s, box-shadow 0.3s;
@@ -48,13 +48,13 @@
 
 .auth-page input:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #f8a0c0;
+  box-shadow: 0 0 0 3px rgba(248, 160, 192, 0.15);
 }
 
 .auth-page button[type="submit"] {
   padding: 12px 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #f8a0c0 0%, #f0d68a 100%);
   color: white;
   border: none;
   border-radius: 6px;
@@ -67,7 +67,7 @@
 
 .auth-page button[type="submit"]:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 5px 15px rgba(248, 160, 192, 0.5);
 }
 
 .auth-page button[type="submit"]:disabled {
@@ -95,7 +95,7 @@
 .auth-page > p button {
   background: none;
   border: none;
-  color: #ffd700;
+  color: #ffe0b0;
   cursor: pointer;
   font-weight: 600;
   text-decoration: underline;
@@ -103,7 +103,24 @@
 }
 
 .auth-page > p button:hover {
-  color: #ffed4e;
+  color: #f0d68a;
+}
+
+/* Field-level validation */
+.field-error {
+  color: #e74c3c;
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.label-has-error input {
+  border-color: #e74c3c;
+}
+
+.label-has-error input:focus {
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.12);
 }
 
 @media (max-width: 600px) {
