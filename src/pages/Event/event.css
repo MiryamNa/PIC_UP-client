@@ -786,7 +786,7 @@
 }
 
 .dialog-close-btn {
-  background: #6b5b4a;
+  background: linear-gradient(135deg, #f8a0c0 0%, #f0d68a 100%);
   color: #fff;
   border: none;
   padding: 10px 32px;
@@ -799,5 +799,5 @@
 }
 
 .dialog-close-btn:hover {
-  background: #5a4b3c;
+  box-shadow: 0 8px 24px rgba(248, 160, 192, 0.4);
 }
